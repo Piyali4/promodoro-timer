@@ -1,0 +1,152 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #001a33;
+  color: #ffffff;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  position: relative;
+}
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  z-index: 0;
+  background: #f3ae3a;
+}
+
+body::before {
+  top: -120px;
+  left: -180px;
+  width: 430px;
+  height: 360px;
+  border-radius: 38% 62% 49% 51% / 52% 41% 59% 48%;
+}
+
+body::after {
+  right: -95px;
+  bottom: -95px;
+  width: 260px;
+  height: 210px;
+  border-radius: 55% 45% 42% 58% / 58% 44% 56% 42%;
+}
+
+.pomodoro-app {
+  position: relative;
+  z-index: 1;
+  width: min(94vw, 560px);
+  text-align: center;
+  padding: 1rem 1.2rem 1.4rem;
+}
+
+.timer-circle {
+  width: 215px;
+  height: 215px;
+  margin: 0 auto;
+  border-radius: 50%;
+  background-color: #33353a;
+  display: grid;
+  place-items: center;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.03),
+    0 4px 12px rgba(0, 0, 0, 0.45);
+}
+
+#time-display {
+  font-size: clamp(2.5rem, 7vw, 3.65rem);
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+.session-text {
+  margin: 1.7rem 0 1.2rem;
+  font-size: clamp(1.2rem, 3vw, 1.95rem);
+  font-weight: 700;
+}
+
+.button-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.85rem;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.btn {
+  border: 0;
+  border-radius: 6px;
+  height: 3.15rem;
+  color: #ffffff;
+  font-size: clamp(1.38rem, 3.2vw, 1.9rem);
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.08s ease, filter 0.18s ease, opacity 0.18s ease;
+}
+
+.btn:hover:enabled {
+  filter: brightness(1.06);
+}
+
+.btn:active:enabled {
+  transform: translateY(1px);
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.start-btn {
+  background-color: #0b9f20;
+}
+
+.pause-btn {
+  background-color: #ff1212;
+}
+
+.resume-btn {
+  background-color: #6466ef;
+}
+
+.reset-btn {
+  background-color: #f1ad18;
+}
+
+.stats {
+  margin-top: 1.35rem;
+}
+
+.completed-count {
+  margin: 0;
+  font-size: clamp(2.8rem, 7vw, 4rem);
+  line-height: 1;
+  font-weight: 700;
+}
+
+.completed-label {
+  margin: 0.15rem 0 0;
+  font-size: clamp(1.25rem, 3vw, 2rem);
+  font-weight: 700;
+}
+
+@media (max-width: 560px) {
+  .timer-circle {
+    width: 190px;
+    height: 190px;
+  }
+
+  .button-row {
+    gap: 0.6rem;
+  }
+
+  .btn {
+    height: 2.85rem;
+  }
+}
